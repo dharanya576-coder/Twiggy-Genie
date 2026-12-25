@@ -8,11 +8,14 @@ from html import escape
 # TWIGGY GENIE — PROFESSIONAL STREAMLIT FRONTEND
 # Existing FastAPI + Streamable HTTP MCP integration kept.
 # =========================================================
+API_URL = (
+    os.getenv("API_BASE_URL")
+    or st.secrets.get("API_BASE_URL")
+    or "http://127.0.0.1:8000"
+).rstrip("/")
 
-API_URL = "http://127.0.0.1:8000"
 MCP_URL = f"{API_URL}/mcp/"
 MCP_VERSION = "2025-03-26"
-
 st.set_page_config(
     page_title="Twiggy Genie | Food, made simple",
     page_icon="🍔",
