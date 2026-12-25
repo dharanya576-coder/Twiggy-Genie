@@ -15,7 +15,7 @@ API_URL = (
     or "http://127.0.0.1:8000"
 ).rstrip("/")
 
-MCP_URL = f"{API_URL}/mcp/"
+MCP_URL = f"{API_URL}/mcp"
 MCP_VERSION = "2025-03-26"
 st.set_page_config(
     page_title="Twiggy Genie | Food, made simple",
