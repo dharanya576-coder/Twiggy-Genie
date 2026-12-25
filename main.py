@@ -707,12 +707,10 @@ mcp.settings.streamable_http_path = "/"
 from mcp.server.transport_security import TransportSecuritySettings
 
 # Create MCP application
+# Create MCP application
 mcp_app = mcp.streamable_http_app(
     transport_security=TransportSecuritySettings(
-        allowed_hosts=[
-            "twiggy-genie-1-y4al.onrender.com",
-            "twiggy-genie-1-y4al.onrender.com:*",
-        ]
+        validate_host=False
     )
 )
 # Share MCP startup and shutdown lifecycle
