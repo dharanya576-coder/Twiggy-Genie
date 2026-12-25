@@ -704,9 +704,17 @@ from mcp_server import mcp, MCPAuth
 # Set MCP endpoint path to root of mounted route
 mcp.settings.streamable_http_path = "/"
 
-# Create MCP application
-mcp_app = mcp.streamable_http_app()
+from mcp.server.transport_security import TransportSecuritySettings
 
+# Create MCP application
+mcp_app = mcp.streamable_http_app(
+    transport_security=TransportSecuritySettings(
+        allowed_hosts=[
+            "twiggy-genie-1-y4al.onrender.com",
+            "twiggy-genie-1-y4al.onrender.com:*",
+        ]
+    )
+)
 # Share MCP startup and shutdown lifecycle
 app.router.lifespan_context = mcp_app.router.lifespan_context
 
