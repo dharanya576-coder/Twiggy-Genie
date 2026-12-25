@@ -1,0 +1,7 @@
+
+fastapi
+uvicorn[standard]
+streamlit
+mcp
+requests
+python-dotenv
