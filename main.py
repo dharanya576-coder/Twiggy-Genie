@@ -701,18 +701,12 @@ def get_user_orders(
 # Connect MCP server
 from mcp_server import mcp, MCPAuth
 
-# Set MCP endpoint path to root of mounted route
+# Set MCP endpoint path
 mcp.settings.streamable_http_path = "/"
 
-from mcp.server.transport_security import TransportSecuritySettings
+# Create MCP application
+mcp_app = mcp.streamable_http_app()
 
-# Create MCP application
-# Create MCP application
-mcp_app = mcp.streamable_http_app(
-    transport_security=TransportSecuritySettings(
-        validate_host=False
-    )
-)
 # Share MCP startup and shutdown lifecycle
 app.router.lifespan_context = mcp_app.router.lifespan_context
 
