@@ -9,7 +9,17 @@ import main as api
 # Shared authentication context
 current_token = contextvars.ContextVar("current_token", default=None)
 
-mcp = FastMCP("Twiggy Genie")
+from mcp.server.transport_security import TransportSecuritySettings
+
+mcp = FastMCP(
+    "Twiggy Genie",
+    transport_security=TransportSecuritySettings(
+        allowed_hosts=[
+            "twiggy-genie-1-y4al.onrender.com",
+            "twiggy-genie-1-y4al.onrender.com:*",
+        ]
+    )
+)
 
 
 # Authentication middleware
