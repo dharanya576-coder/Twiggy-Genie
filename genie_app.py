@@ -8,6 +8,7 @@ from html import escape
 # TWIGGY GENIE — PROFESSIONAL STREAMLIT FRONTEND
 # Existing FastAPI + Streamable HTTP MCP integration kept.
 # =========================================================
+import os
 API_URL = (
     os.getenv("API_BASE_URL")
     or st.secrets.get("API_BASE_URL")
