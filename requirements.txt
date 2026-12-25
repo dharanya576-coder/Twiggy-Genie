@@ -2,6 +2,6 @@
 fastapi
 uvicorn[standard]
 streamlit
-mcp
+mcp<2
 requests
 python-dotenv
